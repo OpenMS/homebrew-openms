@@ -13,6 +13,13 @@ class Libopenms < Formula
     skip "Pinned to the OpenMS nightly branch by .github/workflows/nightly.yml"
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/openms/openms"
+    manifest_sha256 "4db3f1168db5918d38f3d70fae15341d2abfef2b842dd2a24b8c7d72aaa108ab"
+    sha256 arm64_tahoe:  "fa155b94e5d8439b25c01d3d49202b1d014e71344adab273e948bf0fe2da432e"
+    sha256 x86_64_linux: "0341294ea271e4c6f3a3710a5b1bb554c4d8cef3b95f5a74311be28e148e9170"
+  end
+
   depends_on "cmake" => [:build, :test]
   depends_on "apache-arrow"
   depends_on "boost"
