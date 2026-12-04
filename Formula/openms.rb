@@ -13,6 +13,13 @@ class Openms < Formula
     skip "Pinned to the OpenMS nightly branch by .github/workflows/nightly.yml"
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/openms/openms"
+    manifest_sha256 "3cec99897c78f5a8693aac926d9e17cb2dd3a75eab93e6eec198b42c8e2623ec"
+    sha256 cellar: :any, arm64_tahoe:  "62f2ee9fa93a7127c4403782e7a639b7bc18ed52cb1a283ec9ddcd7b178ed442"
+    sha256 cellar: :any, x86_64_linux: "98b7f8b17ddfb75506a56dce35597de5fce719164cd881d1c8dd6f41747e28ce"
+  end
+
   keg_only "it installs about 150 tools with generic names (e.g. `FileInfo`) that clash with other formulae"
 
   # Built against libopenms, which must come from the very same source tarball.
