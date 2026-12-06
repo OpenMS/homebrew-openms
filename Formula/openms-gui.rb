@@ -14,6 +14,13 @@ class OpenmsGui < Formula
     skip "Pinned to the OpenMS-TOPP-GUI develop branch by .github/workflows/nightly.yml"
   end
 
+  bottle do
+    root_url "https://ghcr.io/v2/openms/openms"
+    manifest_sha256 "204d80752bb3e199a86a84e082f07bf38353e94237cb7499c0c5cf89ad353b00"
+    sha256 cellar: :any, arm64_tahoe:  "911fd0391faa9d144f4478a6b4db7b4b30311061207a565c1b33d4d4e88d23f0"
+    sha256 cellar: :any, x86_64_linux: "1fe90169981934d8af07f85cb04c165a575f55dce966950099042238dfb21e73"
+  end
+
   # Built against libopenms, which must have exactly the version of OpenMS-TOPP-GUI.
   depends_on "boost" => :build
   depends_on "cmake" => :build
