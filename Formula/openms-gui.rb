@@ -4,7 +4,7 @@ class OpenmsGui < Formula
   # The GUI layer of OpenMS, built from OpenMS-TOPP-GUI against the installed libopenms.
   # BEGIN nightly-source (managed by .github/scripts/bump-nightly.py)
   url "https://github.com/OpenMS/OpenMS-TOPP-GUI/archive/5e581957e3e265099bfac2b0c616e937716cdf59.tar.gz"
-  version "3.7.0-pre.20261203"
+  version "3.7.0-pre.20261205"
   sha256 "bb27236ee546f60442fd4c56fdbf596ecd9c729eb405e3344abc7e547ce2b49b"
   # END nightly-source
   license "BSD-3-Clause"
@@ -12,13 +12,6 @@ class OpenmsGui < Formula
 
   livecheck do
     skip "Pinned to the OpenMS-TOPP-GUI develop branch by .github/workflows/nightly.yml"
-  end
-
-  bottle do
-    root_url "https://ghcr.io/v2/openms/openms"
-    manifest_sha256 "4c0c225ac440dd7cb3ea125323a95c859885d807d7aa6478491b563185062639"
-    sha256 cellar: :any, arm64_tahoe:  "670fcbe190d21143cf0db7e9f93c780ffa28a6a62652b6217a9cdd8b74bf1df4"
-    sha256 cellar: :any, x86_64_linux: "9d525835de4004a76ee0b1583c9781e2023eb0c342ddddb6d97534428b0a87ac"
   end
 
   # Built against libopenms, which must have exactly the version of OpenMS-TOPP-GUI.
