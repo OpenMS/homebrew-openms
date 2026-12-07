@@ -2,22 +2,15 @@ class Libopenms < Formula
   desc "C++ library for LC-MS/MS data analysis"
   homepage "https://openms.de/"
   # BEGIN nightly-source (managed by .github/scripts/bump-nightly.py)
-  url "https://github.com/OpenMS/OpenMS/archive/ee78212d065556e3fe7c342361aec35ee271f10d.tar.gz"
-  version "3.7.0-pre.20261205"
-  sha256 "b063b55ec1927abc9f0830c2548eca132addb388a76f576adc1b937fea2d3c48"
+  url "https://github.com/OpenMS/OpenMS/archive/f5d1d4b052deeca0ee5bab58068e179afa1e2d01.tar.gz"
+  version "3.7.0-pre.20261206"
+  sha256 "4ed6a8e5a18244ff3b9e792f6e0136c326679ae606c4144f77db203b68602a62"
   # END nightly-source
   license "BSD-3-Clause"
   head "https://github.com/OpenMS/OpenMS.git", branch: "develop"
 
   livecheck do
     skip "Pinned to the OpenMS nightly branch by .github/workflows/nightly.yml"
-  end
-
-  bottle do
-    root_url "https://ghcr.io/v2/openms/openms"
-    manifest_sha256 "f1a25359a185f0a93871151d48731ab8cbd0518915d6a95a15320ee1974fcac9"
-    sha256 arm64_tahoe:  "85d0d6907535dc8dc078a7bf1c75f18ef4a72488f2ec4bad412ee4fb68d5ba92"
-    sha256 x86_64_linux: "b0b765b994f039e34413357cad745c0b92b303871c88243028961d0d20062bdf"
   end
 
   depends_on "cmake" => [:build, :test]
