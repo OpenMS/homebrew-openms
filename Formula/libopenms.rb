@@ -2,22 +2,15 @@ class Libopenms < Formula
   desc "C++ library for LC-MS/MS data analysis"
   homepage "https://openms.de/"
   # BEGIN nightly-source (managed by .github/scripts/bump-nightly.py)
-  url "https://github.com/OpenMS/OpenMS/archive/f5d1d4b052deeca0ee5bab58068e179afa1e2d01.tar.gz"
-  version "3.7.0-pre.20261206"
-  sha256 "4ed6a8e5a18244ff3b9e792f6e0136c326679ae606c4144f77db203b68602a62"
+  url "https://github.com/OpenMS/OpenMS/archive/ec37d14ad2937c288d64076ddbf6e066a29f3010.tar.gz"
+  version "3.7.0-pre.20261211"
+  sha256 "29ce5f2058dba62f6c381c01e0e0dd95d6f60240d8608f267250fe48ba09c9b6"
   # END nightly-source
   license "BSD-3-Clause"
   head "https://github.com/OpenMS/OpenMS.git", branch: "develop"
 
   livecheck do
     skip "Pinned to the OpenMS nightly branch by .github/workflows/nightly.yml"
-  end
-
-  bottle do
-    root_url "https://ghcr.io/v2/openms/openms"
-    manifest_sha256 "f012d50e45e5a0c7a0f504b522b6240c6ad69935c6131926b368925d6f426aee"
-    sha256 arm64_tahoe:  "78178717728bffc48797956f77539bbbb4468387c6be7140c18f96eb7b8abd1d"
-    sha256 x86_64_linux: "e69381a9ebeff2100a5ce1ad8ac46daddbc96efd0ca8dc4ed976ccf8e1b5e518"
   end
 
   depends_on "cmake" => [:build, :test]
@@ -73,19 +66,9 @@ class Libopenms < Formula
     sha256 "26b270b483b71a195a96afd7a86c93100cbc500dff818a9baf7dd2e94354cde0"
   end
 
-  resource "peptdeep_ccs_dynamic.onnx" do
-    url "https://archive.openms.de/openms/models/peptdeep_ccs_dynamic.onnx"
-    sha256 "41816f325cdd838897b7e7dcaf291da5d4d3903a1532fc5dc9db7e0725015801"
-  end
-
-  resource "peptdeep_ms2_dynamic.onnx" do
-    url "https://archive.openms.de/openms/models/peptdeep_ms2_dynamic.onnx"
-    sha256 "4141ea233d663b6f5b98ad80b8923ee685dae5cfdbe12243e2e30cd9c44ecf00"
-  end
-
-  resource "peptdeep_rt_dynamic.onnx" do
-    url "https://archive.openms.de/openms/models/peptdeep_rt_dynamic.onnx"
-    sha256 "3f3b847ea37a9333ac163409f3d4b343d021471548091c61aed6cfa398ce62fd"
+  resource "${_peptdeep_models}" do
+    url "https://archive.openms.de/openms/models/${_peptdeep_models}"
+    sha256 "${_peptdeep_sha256s}"
   end
   # END nightly-resources
 

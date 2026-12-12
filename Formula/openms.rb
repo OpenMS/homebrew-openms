@@ -2,22 +2,15 @@ class Openms < Formula
   desc "Command-line tools (TOPP) for LC-MS/MS data analysis"
   homepage "https://openms.de/"
   # BEGIN nightly-source (managed by .github/scripts/bump-nightly.py)
-  url "https://github.com/OpenMS/OpenMS/archive/f5d1d4b052deeca0ee5bab58068e179afa1e2d01.tar.gz"
-  version "3.7.0-pre.20261206"
-  sha256 "4ed6a8e5a18244ff3b9e792f6e0136c326679ae606c4144f77db203b68602a62"
+  url "https://github.com/OpenMS/OpenMS/archive/ec37d14ad2937c288d64076ddbf6e066a29f3010.tar.gz"
+  version "3.7.0-pre.20261211"
+  sha256 "29ce5f2058dba62f6c381c01e0e0dd95d6f60240d8608f267250fe48ba09c9b6"
   # END nightly-source
   license "BSD-3-Clause"
   head "https://github.com/OpenMS/OpenMS.git", branch: "develop"
 
   livecheck do
     skip "Pinned to the OpenMS nightly branch by .github/workflows/nightly.yml"
-  end
-
-  bottle do
-    root_url "https://ghcr.io/v2/openms/openms"
-    manifest_sha256 "de3ebec206281accafa94a6b83810dc58e788d0f5ddbdb3c7a0e48edc3a9052d"
-    sha256 cellar: :any, arm64_tahoe:  "312cb5a5fc73e55c1af5915635291b78eb754fdac3bceb83acaa22d5dd13763b"
-    sha256 cellar: :any, x86_64_linux: "24ed7ad2b0b5cb19e252b8cc3dd1577694ec046e06a3b4c111312e20afa2f37a"
   end
 
   keg_only "it installs about 150 tools with generic names (e.g. `FileInfo`) that clash with other formulae"
