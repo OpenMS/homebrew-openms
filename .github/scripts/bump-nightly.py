@@ -6,9 +6,9 @@ OpenMS/OpenMS-TOPP-GUI (the Qt GUI moved there from OpenMS 3.7 on), pinned to th
 of its `develop` branch, which is tested against OpenMS develop.
 
 Everything OpenMS would otherwise download at configure time (FetchContent
-dependencies, PeptDeep ONNX models) is read from OpenMS's own CMake files at that
-commit and rendered as Homebrew `resource` blocks, so the build runs offline and
-the pins always match what OpenMS expects.
+dependencies, PeptDeep ONNX models) is read from OpenMS's own CMake files and
+model manifest at that commit and rendered as Homebrew `resource` blocks, so the
+build runs offline and the pins always match what OpenMS expects.
 
 All formulae get the same version (the application layers require the exact
 libopenms version they are built from, and a new commit of either repository
@@ -179,8 +179,19 @@ def main() -> None:
     model_url = cmake_set(lib, "OPENMS_PEPTDEEP_MODEL_URL").replace("http://", "https://", 1)
     models = cmake_list(lib, "OPENMS_PEPTDEEP_MODELS")
     hashes = cmake_list(lib, "OPENMS_PEPTDEEP_MODEL_SHA256S")
+    if models == ["${_peptdeep_models}"] and hashes == ["${_peptdeep_sha256s}"]:
+        manifest = raw(sha, "share/OpenMS/models/peptdeep_models.tsv")
+        entries = [line.split("\t") for line in manifest.splitlines() if line and not line.startswith("#")]
+        if any(len(entry) != 2 for entry in entries):
+            sys.exit("malformed PeptDeep model manifest")
+        models = [entry[0] for entry in entries]
+        hashes = [entry[1] for entry in entries]
     if len(models) != len(hashes):
         sys.exit("PeptDeep model and checksum lists differ in length")
+    if not models or any(not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*\.onnx", model) or
+                         not re.fullmatch(r"[0-9a-f]{64}", digest)
+                         for model, digest in zip(models, hashes)):
+        sys.exit("invalid PeptDeep model name or SHA256 checksum")
     for model, digest in zip(models, hashes):
         res += [f'resource "{model}" do', f'  url "{model_url}/{model}"', f'  sha256 "{digest}"', "end", ""]
 
