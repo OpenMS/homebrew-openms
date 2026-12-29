@@ -181,7 +181,9 @@ def main() -> None:
     hashes = cmake_list(lib, "OPENMS_PEPTDEEP_MODEL_SHA256S")
     if models == ["${_peptdeep_models}"] and hashes == ["${_peptdeep_sha256s}"]:
         manifest = raw(sha, "share/OpenMS/models/peptdeep_models.tsv")
-        entries = [line.split("\t") for line in manifest.splitlines() if line and not line.startswith("#")]
+        entries = [line.strip().split("\t") for line in manifest.splitlines()
+                   if line.strip() and not line.lstrip().startswith("#")]
+        entries = [[field.strip() for field in entry] for entry in entries]
         if any(len(entry) != 2 for entry in entries):
             sys.exit("malformed PeptDeep model manifest")
         models = [entry[0] for entry in entries]
